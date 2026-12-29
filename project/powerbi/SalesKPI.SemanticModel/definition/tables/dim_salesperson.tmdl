@@ -1,0 +1,54 @@
+/// One row per assignment of a rep to a region (SCD type 2). A rep who transfers has two rows.
+table dim_salesperson
+
+	column salesperson_key
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: salesperson_key
+
+	column salesperson_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: salesperson_id
+
+	column salesperson_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: salesperson_name
+
+	column manager_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: manager_name
+
+	column region_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: region_key
+
+	column active_from
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: active_from
+
+	column active_to
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: active_to
+
+	partition dim_salesperson = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\model\dim_salesperson.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    // en-US is fixed so decimals and dates load the same on any computer
+				    Typed = Table.TransformColumnTypes(Blanks, {{"salesperson_key", Int64.Type}, {"salesperson_id", type text}, {"salesperson_name", type text}, {"manager_name", type text}, {"region_key", Int64.Type}, {"active_from", type date}, {"active_to", type date}}, "en-US")
+				in
+				    Typed

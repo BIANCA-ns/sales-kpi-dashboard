@@ -1,0 +1,5 @@
+/// For testing in Desktop (Modeling > View as). Assign nobody to it in the Service.
+role 'Test - West only'
+	modelPermission: read
+
+	tablePermission dim_region = dim_region[region_name] = "West"

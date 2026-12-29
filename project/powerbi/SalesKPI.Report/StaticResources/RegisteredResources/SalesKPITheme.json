@@ -1,0 +1,24 @@
+{
+  "name": "SalesKPITheme",
+  "dataColors": [
+    "#1FA392",
+    "#6E8BBF",
+    "#4F8BEB",
+    "#D9733A",
+    "#B8892B",
+    "#D0659A",
+    "#8DB6FF",
+    "#A9B8D3"
+  ],
+  "background": "#0F1D3A",
+  "foreground": "#F4F7FC",
+  "secondaryBackground": "#22395F",
+  "firstLevelElements": "#F4F7FC",
+  "secondLevelElements": "#A9B8D3",
+  "thirdLevelElements": "#22395F",
+  "fourthLevelElements": "#6E8BBF",
+  "tableAccent": "#4F8BEB",
+  "good": "#1FA392",
+  "neutral": "#E3C062",
+  "bad": "#D9733A"
+}

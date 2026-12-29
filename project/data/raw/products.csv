@@ -1,0 +1,25 @@
+product_id,product_name,category,list_price
+P-001,Cordless Drill Kit,Power Tools,289
+P-002,Angle Grinder,Power Tools,159
+P-003,Rotary Hammer,Power Tools,525
+P-004,Table Saw,Power Tools,899
+P-005,Impact Wrench,Power Tools,345
+P-006,Pallet Jack,Material Handling,640
+P-007,Electric Stacker,Material Handling,5850
+P-008,Platform Truck,Material Handling,310
+P-009,Hydraulic Lift Table,Material Handling,1890
+P-010,Drum Dolly,Material Handling,145
+P-011,Portable Generator 7kW,Compressors & Generators,1650
+P-012,Rotary Screw Compressor,Compressors & Generators,6400
+P-013,Pancake Compressor,Compressors & Generators,235
+P-014,Air Dryer,Compressors & Generators,1240
+P-015,Inverter Generator,Compressors & Generators,1120
+P-016,Workbench 72in,Shop Equipment,780
+P-017,Tool Cabinet,Shop Equipment,1150
+P-018,Welding Station,Shop Equipment,2750
+P-019,Bench Grinder,Shop Equipment,265
+P-020,Parts Washer,Shop Equipment,960
+P-021,Hard Hat Case (20),Safety & PPE,420
+P-022,Fall Protection Kit,Safety & PPE,385
+P-023,Respirator Kit,Safety & PPE,180
+P-024,Eyewash Station,Safety & PPE,610

@@ -1,0 +1,5 @@
+rule,region_name,month_start,message
+A1,West,2026-12-01,Month to date is at 69.3% of the expected pace
+A2,North,2026-11-01,"Second month in a row below 95% of target (94.7%, then 90.0%)"
+A2,West,2026-11-01,"Second month in a row below 95% of target (83.1%, then 73.3%)"
+A3,West,2026-11-01,"Active customers fell to 23, from an average of 34 in the three months before"

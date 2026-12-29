@@ -1,0 +1,12 @@
+/// Each user sees only the regions listed for their e-mail in user_region_access.
+role 'Regional access'
+	modelPermission: read
+
+	tablePermission dim_region =
+			dim_region[region_key]
+			    IN CALCULATETABLE (
+			        VALUES ( user_region_access[region_key] ),
+			        user_region_access[user_email] = USERPRINCIPALNAME ()
+			    )
+
+	tablePermission user_region_access = user_region_access[user_email] = USERPRINCIPALNAME ()

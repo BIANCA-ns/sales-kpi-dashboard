@@ -1,0 +1,131 @@
+check,independent_value,expected_or_sql_value,result
+Reference: Month A revenue,900000.0,900000.0,PASS
+Reference: Month A target,1000000.0,1000000.0,PASS
+Reference: Month A attainment,0.9,0.9,PASS
+Reference: North revenue,270000.0,270000.0,PASS
+Reference: North target,300000.0,300000.0,PASS
+Reference: North attainment,0.9,0.9,PASS
+"Month A, all regions: net_revenue",900000.0,900000.0,PASS
+"Month A, all regions: target",1000000.0,1000000.0,PASS
+"Month A, all regions: attainment",0.9,0.9,PASS
+"Month A, all regions: expected_to_date",1000000.0,1000000.0,PASS
+"Month A, all regions: pace_attainment",0.9,0.9,PASS
+"Month A, all regions: prior_revenue",944508.9500000001,944508.95,PASS
+"Month A, all regions: change_vs_prior",-0.0471239049667026,-0.0471239049667024,PASS
+"Month A, all regions: active_customers",120.0,120.0,PASS
+"Month A, all regions: prior_active_customers",117.0,117.0,PASS
+"Month A, North: net_revenue",270000.0,270000.0,PASS
+"Month A, North: target",300000.0,300000.0,PASS
+"Month A, North: attainment",0.9,0.9,PASS
+"Month A, North: expected_to_date",300000.0,300000.0,PASS
+"Month A, North: pace_attainment",0.9,0.9,PASS
+"Month A, North: prior_revenue",288902.4,288902.4,PASS
+"Month A, North: change_vs_prior",-0.06542832458297343,-0.0654283245829734,PASS
+"Month A, North: active_customers",35.0,35.0,PASS
+"Month A, North: prior_active_customers",41.0,41.0,PASS
+"Month A, South: net_revenue",410000.0,410000.0,PASS
+"Month A, South: target",400000.0,400000.0,PASS
+"Month A, South: attainment",1.025,1.025,PASS
+"Month A, South: expected_to_date",400000.0,400000.0,PASS
+"Month A, South: pace_attainment",1.025,1.025,PASS
+"Month A, South: prior_revenue",402187.65,402187.65,PASS
+"Month A, South: change_vs_prior",0.019424639220025686,0.0194246392200256,PASS
+"Month A, South: active_customers",62.0,62.0,PASS
+"Month A, South: prior_active_customers",49.0,49.0,PASS
+"Month A, West: net_revenue",220000.00000000003,220000.0,PASS
+"Month A, West: target",300000.0,300000.0,PASS
+"Month A, West: attainment",0.7333333333333334,0.7333333333333333,PASS
+"Month A, West: expected_to_date",300000.0,300000.0,PASS
+"Month A, West: pace_attainment",0.7333333333333334,0.7333333333333333,PASS
+"Month A, West: prior_revenue",253418.89999999997,253418.9,PASS
+"Month A, West: change_vs_prior",-0.1318721689660871,-0.1318721689660873,PASS
+"Month A, West: active_customers",23.0,23.0,PASS
+"Month A, West: prior_active_customers",27.0,27.0,PASS
+"Quarter, all regions: net_revenue",2843594.39,2843594.39,PASS
+"Quarter, all regions: target",2890000.0,2890000.0,PASS
+"Quarter, all regions: attainment",0.9839426955017302,0.9839426955017302,PASS
+"Quarter, all regions: expected_to_date",2890000.0,2890000.0,PASS
+"Quarter, all regions: pace_attainment",0.9839426955017302,0.9839426955017302,PASS
+"Quarter, all regions: prior_revenue",2916355.88,2916355.88,PASS
+"Quarter, all regions: change_vs_prior",-0.024949455071306192,-0.0249494550713061,PASS
+"Quarter, all regions: active_customers",181.0,181.0,PASS
+"Quarter, all regions: prior_active_customers",178.0,178.0,PASS
+"Quarter, West: net_revenue",838315.3899999999,838315.39,PASS
+"Quarter, West: target",870000.0,870000.0,PASS
+"Quarter, West: attainment",0.9635809080459768,0.9635809080459772,PASS
+"Quarter, West: expected_to_date",870000.0,870000.0,PASS
+"Quarter, West: pace_attainment",0.9635809080459768,0.9635809080459772,PASS
+"Quarter, West: prior_revenue",871385.72,871385.72,PASS
+"Quarter, West: change_vs_prior",-0.03795142523106765,-0.0379514252310675,PASS
+"Quarter, West: active_customers",54.0,54.0,PASS
+"Quarter, West: prior_active_customers",51.0,51.0,PASS
+Year to date closed months: net_revenue,10203805.82,10203805.82,PASS
+Year to date closed months: target,10495000.0,10495000.0,PASS
+Year to date closed months: attainment,0.9722540085755121,0.972254008575512,PASS
+Year to date closed months: expected_to_date,10495000.0,10495000.0,PASS
+Year to date closed months: pace_attainment,0.9722540085755121,0.972254008575512,PASS
+Year to date closed months: prior_revenue,9807854.87,9807854.87,PASS
+Year to date closed months: change_vs_prior,0.04037080026654194,0.0403708002665419,PASS
+Year to date closed months: active_customers,210.0,210.0,PASS
+Year to date closed months: prior_active_customers,212.0,212.0,PASS
+"Month to date, all regions: net_revenue",608109.0,608109.0,PASS
+"Month to date, all regions: target",985000.0,985000.0,PASS
+"Month to date, all regions: attainment",0.6173695431472082,0.6173695431472082,PASS
+"Month to date, all regions: expected_to_date",671590.9090909091,671590.9090909091,PASS
+"Month to date, all regions: pace_attainment",0.9054753299492386,0.9054753299492386,PASS
+"Month to date, all regions: prior_revenue",682344.7899999999,682344.79,PASS
+"Month to date, all regions: change_vs_prior",-0.10879512980527029,-0.1087951298052705,PASS
+"Month to date, all regions: active_customers",96.0,96.0,PASS
+"Month to date, all regions: prior_active_customers",103.0,103.0,PASS
+"Month to date, West: net_revenue",139406.54999999996,139406.55,PASS
+"Month to date, West: target",295000.0,295000.0,PASS
+"Month to date, West: attainment",0.4725645762711863,0.4725645762711864,PASS
+"Month to date, West: expected_to_date",201136.36363636362,201136.3636363636,PASS
+"Month to date, West: pace_attainment",0.6930947118644066,0.6930947118644067,PASS
+"Month to date, West: prior_revenue",159251.23,159251.23,PASS
+"Month to date, West: change_vs_prior",-0.12461241272673407,-0.1246124127267338,PASS
+"Month to date, West: active_customers",18.0,18.0,PASS
+"Month to date, West: prior_active_customers",18.0,18.0,PASS
+Closed + partial month: net_revenue,1508108.9999999998,1508109.0,PASS
+Closed + partial month: target,1985000.0,1985000.0,PASS
+Closed + partial month: attainment,0.7597526448362719,0.759752644836272,PASS
+Closed + partial month: expected_to_date,1671590.909090909,1671590.909090909,PASS
+Closed + partial month: pace_attainment,0.902199809653297,0.9021998096532972,PASS
+Closed + partial month: prior_revenue,1530203.51,1530203.51,PASS
+Closed + partial month: change_vs_prior,-0.014438935641965855,-0.0144389356419657,PASS
+Closed + partial month: active_customers,153.0,153.0,PASS
+Closed + partial month: prior_active_customers,144.0,144.0,PASS
+"Month A, one category: net_revenue",151327.11000000002,151327.11,PASS
+"Month A, one category: target",1000000.0,1000000.0,PASS
+"Month A, one category: attainment",,,PASS
+"Month A, one category: expected_to_date",1000000.0,1000000.0,PASS
+"Month A, one category: pace_attainment",,,PASS
+"Month A, one category: prior_revenue",160678.06,160678.06,PASS
+"Month A, one category: change_vs_prior",-0.05819680670777316,-0.0581968067077733,PASS
+"Month A, one category: active_customers",71.0,71.0,PASS
+"Month A, one category: prior_active_customers",80.0,80.0,PASS
+"Month A, one manager: net_revenue",103784.02999999998,103784.03,PASS
+"Month A, one manager: target",1000000.0,1000000.0,PASS
+"Month A, one manager: attainment",,,PASS
+"Month A, one manager: expected_to_date",1000000.0,1000000.0,PASS
+"Month A, one manager: pace_attainment",,,PASS
+"Month A, one manager: prior_revenue",143962.85,143962.85,PASS
+"Month A, one manager: change_vs_prior",-0.2790915850860136,-0.2790915850860135,PASS
+"Month A, one manager: active_customers",10.0,10.0,PASS
+"Month A, one manager: prior_active_customers",15.0,15.0,PASS
+"First month, no prior period: net_revenue",785806.22,785806.22,PASS
+"First month, no prior period: target",785000.0,785000.0,PASS
+"First month, no prior period: attainment",1.0010270318471337,1.0010270318471337,PASS
+"First month, no prior period: expected_to_date",785000.0,785000.0,PASS
+"First month, no prior period: pace_attainment",1.0010270318471337,1.0010270318471337,PASS
+"First month, no prior period: prior_revenue",,,PASS
+"First month, no prior period: change_vs_prior",,,PASS
+"First month, no prior period: active_customers",116.0,116.0,PASS
+"First month, no prior period: prior_active_customers",0.0,0.0,PASS
+Regions add up to the total,900000.0,900000.0,PASS
+Target does not move under a product filter,1000000.0,1000000.0,PASS
+One row per sale_id in fact_sales,11343.0,11343.0,PASS
+No sale without a region,0.0,0.0,PASS
+Rows received = loaded + quarantined + older copies,11506.0,11506.0,PASS
+Finance: total over all closed months,20797466.909999996,20797466.909999996,PASS
+Finance: exceptions found = exceptions listed by SQL,2.0,2.0,PASS

@@ -1,0 +1,4 @@
+/// Folder that contains the model and results subfolders. Change it to your local path of this repository's data folder.
+expression DataFolder = "C:\02-sales-kpi-dashboard\project\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text

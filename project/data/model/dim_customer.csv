@@ -1,0 +1,214 @@
+customer_key,customer_id,customer_name,segment,state
+0,n/a,Unknown customer,Unknown,n/a
+1,C-0001,Keystone Contractors,Contractor,NY
+2,C-0002,Sterling Electric,Manufacturer,MA
+3,C-0003,Iron Maintenance,Contractor,IL
+4,C-0004,Copper Maintenance,Contractor,OH
+5,C-0005,Frontier Plumbing,Manufacturer,MN
+6,C-0006,Silver Creek Builders,Manufacturer,MN
+7,C-0007,Beacon Maintenance,Manufacturer,MI
+8,C-0008,Iron Warehousing,Contractor,NY
+9,C-0009,Blue Mesa Warehousing,Contractor,MI
+10,C-0010,Cedar Builders,Distributor,MN
+11,C-0011,Pioneer Construction,Contractor,MN
+12,C-0012,Beacon Logistics,Contractor,WI
+13,C-0013,Pioneer Metalworks,Manufacturer,MI
+14,C-0014,Pioneer Contractors,Manufacturer,IL
+15,C-0015,Redwood Plumbing,Contractor,MI
+16,C-0016,Iron Construction,Manufacturer,NY
+17,C-0017,Canyon Plumbing,Contractor,NY
+18,C-0018,Harbor Warehousing,Distributor,IL
+19,C-0019,Pioneer Logistics,Manufacturer,MI
+20,C-0020,Prairie Contractors,Manufacturer,OH
+21,C-0021,Silver Creek Maintenance,Contractor,IL
+22,C-0022,Silver Creek Machining,Contractor,PA
+23,C-0023,Maple Logistics,Manufacturer,WI
+24,C-0024,Canyon Fabrication,Contractor,OH
+25,C-0025,Redwood Machining,Manufacturer,NY
+26,C-0026,Summit Electric,Contractor,MA
+27,C-0027,Blue Mesa Logistics,Manufacturer,PA
+28,C-0028,Summit Machining,Manufacturer,OH
+29,C-0029,Lakeshore Auto Works,Distributor,MI
+30,C-0030,Harbor Machining,Contractor,WI
+31,C-0031,Summit Fabrication,Contractor,NY
+32,C-0032,Sterling Plumbing,Manufacturer,PA
+33,C-0033,Pioneer Plumbing,Contractor,OH
+34,C-0034,Maple Auto Works,Distributor,NY
+35,C-0035,Summit Warehousing,Manufacturer,NY
+36,C-0036,Sterling Fabrication,Contractor,NY
+37,C-0037,Beacon Construction,Contractor,NY
+38,C-0038,Copper Builders,Distributor,PA
+39,C-0039,Canyon Electric,Manufacturer,IL
+40,C-0040,Redwood Builders,Contractor,NY
+41,C-0041,Cedar Maintenance,Contractor,MA
+42,C-0042,Beacon Fabrication,Manufacturer,MN
+43,C-0043,Pioneer Maintenance,Manufacturer,MN
+44,C-0044,Silver Creek Fabrication,Distributor,OH
+45,C-0045,Beacon Contractors,Contractor,IL
+46,C-0046,Frontier Machining,Manufacturer,MA
+47,C-0047,Copper Warehousing,Manufacturer,PA
+48,C-0048,Maple Plumbing,Contractor,NY
+49,C-0049,Prairie Machining,Manufacturer,MN
+50,C-0050,Maple Maintenance,Contractor,WI
+51,C-0051,Prairie Electric,Contractor,IL
+52,C-0052,Copper Contractors,Contractor,MI
+53,C-0053,Harbor Builders,Manufacturer,MA
+54,C-0054,Granite Plumbing,Contractor,MI
+55,C-0055,Granite Fabrication,Contractor,MI
+56,C-0056,Beacon Auto Works,Manufacturer,MA
+57,C-0057,Blue Mesa Auto Works,Manufacturer,IL
+58,C-0058,Canyon Contractors,Distributor,MA
+59,C-0059,Prairie Metalworks,Manufacturer,WI
+60,C-0060,Cedar Auto Works,Manufacturer,IL
+61,C-0061,Blue Mesa Electric,Contractor,NY
+62,C-0062,Iron Metalworks,Contractor,MN
+63,C-0063,Cedar Warehousing,Manufacturer,PA
+64,C-0064,Silver Creek Electric,Contractor,MN
+65,C-0065,Keystone Warehousing,Contractor,NY
+66,C-0066,Prairie Maintenance,Contractor,OH
+67,C-0067,Granite Metalworks,Contractor,FL
+68,C-0068,Lakeshore Metalworks,Manufacturer,NC
+69,C-0069,Canyon Machining,Contractor,GA
+70,C-0070,Keystone Auto Works,Contractor,VA
+71,C-0071,Blue Mesa Metalworks,Contractor,AL
+72,C-0072,Pioneer Machining,Manufacturer,NC
+73,C-0073,Frontier Contractors,Distributor,NC
+74,C-0074,Harbor Logistics,Manufacturer,GA
+75,C-0075,Canyon Metalworks,Contractor,GA
+76,C-0076,Silver Creek Auto Works,Contractor,TN
+77,C-0077,Sterling Warehousing,Manufacturer,AL
+78,C-0078,Redwood Fabrication,Contractor,FL
+79,C-0079,Prairie Construction,Distributor,GA
+80,C-0080,Iron Electric,Manufacturer,AL
+81,C-0081,Sterling Contractors,Distributor,NC
+82,C-0082,Prairie Logistics,Manufacturer,VA
+83,C-0083,Summit Logistics,Contractor,TX
+84,C-0084,Sterling Maintenance,Distributor,GA
+85,C-0085,Frontier Fabrication,Distributor,GA
+86,C-0086,Beacon Metalworks,Distributor,FL
+87,C-0087,Harbor Auto Works,Contractor,VA
+88,C-0088,Granite Electric,Distributor,TX
+89,C-0089,Copper Plumbing,Manufacturer,VA
+90,C-0090,Frontier Warehousing,Contractor,AL
+91,C-0091,Frontier Electric,Contractor,FL
+92,C-0092,Blue Mesa Machining,Contractor,AL
+93,C-0093,Canyon Logistics,Contractor,TN
+94,C-0094,Maple Warehousing,Manufacturer,VA
+95,C-0095,Iron Builders,Manufacturer,GA
+96,C-0096,Canyon Builders,Contractor,NC
+97,C-0097,Granite Logistics,Contractor,AL
+98,C-0098,Lakeshore Plumbing,Distributor,TX
+99,C-0099,Cedar Construction,Contractor,TX
+100,C-0100,Sterling Builders,Contractor,AL
+101,C-0101,Keystone Fabrication,Manufacturer,TN
+102,C-0102,Beacon Builders,Contractor,FL
+103,C-0103,Cedar Machining,Manufacturer,NC
+104,C-0104,Lakeshore Logistics,Manufacturer,VA
+105,C-0105,Sterling Construction,Contractor,GA
+106,C-0106,Lakeshore Construction,Contractor,NC
+107,C-0107,Blue Mesa Builders,Distributor,AL
+108,C-0108,Redwood Electric,Manufacturer,TX
+109,C-0109,Keystone Metalworks,Manufacturer,NC
+110,C-0110,Keystone Builders,Contractor,TX
+111,C-0111,Pioneer Auto Works,Distributor,TX
+112,C-0112,Lakeshore Warehousing,Contractor,TX
+113,C-0113,Copper Machining,Manufacturer,AL
+114,C-0114,Silver Creek Construction,Contractor,FL
+115,C-0115,Summit Maintenance,Contractor,TN
+116,C-0116,Canyon Construction,Manufacturer,GA
+117,C-0117,Frontier Builders,Manufacturer,GA
+118,C-0118,Cedar Electric,Contractor,VA
+119,C-0119,Copper Auto Works,Contractor,VA
+120,C-0120,Sterling Metalworks,Contractor,NC
+121,C-0121,Granite Maintenance,Contractor,NC
+122,C-0122,Silver Creek Logistics,Distributor,NC
+123,C-0123,Redwood Contractors,Manufacturer,FL
+124,C-0124,Blue Mesa Contractors,Contractor,NC
+125,C-0125,Redwood Warehousing,Contractor,TN
+126,C-0126,Redwood Logistics,Contractor,FL
+127,C-0127,Pioneer Warehousing,Contractor,NC
+128,C-0128,Lakeshore Builders,Contractor,TX
+129,C-0129,Iron Logistics,Contractor,FL
+130,C-0130,Canyon Warehousing,Contractor,FL
+131,C-0131,Redwood Construction,Distributor,GA
+132,C-0132,Maple Builders,Contractor,TX
+133,C-0133,Frontier Maintenance,Contractor,GA
+134,C-0134,Blue Mesa Maintenance,Distributor,AL
+135,C-0135,Iron Plumbing,Contractor,TN
+136,C-0136,Blue Mesa Construction,Contractor,GA
+137,C-0137,Keystone Construction,Manufacturer,FL
+138,C-0138,Iron Contractors,Contractor,AL
+139,C-0139,Pioneer Fabrication,Manufacturer,VA
+140,C-0140,Harbor Metalworks,Contractor,GA
+141,C-0141,Beacon Machining,Manufacturer,TX
+142,C-0142,Summit Metalworks,Distributor,AL
+143,C-0143,Prairie Plumbing,Contractor,TX
+144,C-0144,Copper Electric,Contractor,GA
+145,C-0145,Cedar Metalworks,Contractor,FL
+146,C-0146,Granite Auto Works,Manufacturer,VA
+147,C-0147,Harbor Construction,Distributor,NC
+148,C-0148,Copper Construction,Contractor,TN
+149,C-0149,Maple Electric,Manufacturer,VA
+150,C-0150,Summit Auto Works,Contractor,FL
+151,C-0151,Frontier Metalworks,Contractor,TX
+152,C-0152,Cedar Fabrication,Distributor,GA
+153,C-0153,Redwood Maintenance,Contractor,VA
+154,C-0154,Maple Machining,Contractor,TN
+155,C-0155,Blue Mesa Plumbing,Contractor,OR
+156,C-0156,Keystone Logistics,Manufacturer,CA
+157,C-0157,Summit Construction,Contractor,NV
+158,C-0158,Harbor Plumbing,Contractor,CO
+159,C-0159,Blue Mesa Fabrication,Contractor,CO
+160,C-0160,Prairie Warehousing,Distributor,WA
+161,C-0161,Silver Creek Contractors,Contractor,WA
+162,C-0162,Beacon Warehousing,Contractor,OR
+163,C-0163,Frontier Auto Works,Contractor,NV
+164,C-0164,Keystone Maintenance,Contractor,OR
+165,C-0165,Copper Metalworks,Distributor,NV
+166,C-0166,Harbor Electric,Contractor,AZ
+167,C-0167,Maple Contractors,Distributor,NV
+168,C-0168,Granite Machining,Contractor,CO
+169,C-0169,Summit Plumbing,Contractor,NV
+170,C-0170,Pioneer Builders,Contractor,AZ
+171,C-0171,Lakeshore Contractors,Contractor,OR
+172,C-0172,Granite Builders,Contractor,UT
+173,C-0173,Canyon Maintenance,Contractor,NV
+174,C-0174,Sterling Auto Works,Manufacturer,UT
+175,C-0175,Cedar Plumbing,Contractor,WA
+176,C-0176,Canyon Auto Works,Contractor,WA
+177,C-0177,Copper Logistics,Contractor,NV
+178,C-0178,Harbor Maintenance,Contractor,UT
+179,C-0179,Granite Contractors,Contractor,AZ
+180,C-0180,Lakeshore Electric,Manufacturer,NV
+181,C-0181,Redwood Auto Works,Distributor,CO
+182,C-0182,Frontier Logistics,Contractor,CA
+183,C-0183,Iron Auto Works,Distributor,CO
+184,C-0184,Copper Fabrication,Distributor,CO
+185,C-0185,Pioneer Electric,Contractor,CO
+186,C-0186,Maple Metalworks,Distributor,CA
+187,C-0187,Silver Creek Warehousing,Manufacturer,WA
+188,C-0188,Granite Warehousing,Contractor,CO
+189,C-0189,Sterling Logistics,Distributor,CA
+190,C-0190,Lakeshore Maintenance,Contractor,NV
+191,C-0191,Prairie Auto Works,Distributor,AZ
+192,C-0192,Granite Construction,Contractor,OR
+193,C-0193,Cedar Contractors,Distributor,NV
+194,C-0194,Harbor Fabrication,Manufacturer,UT
+195,C-0195,Iron Fabrication,Contractor,WA
+196,C-0196,Frontier Construction,Manufacturer,CA
+197,C-0197,Keystone Electric,Manufacturer,CO
+198,C-0198,Prairie Fabrication,Distributor,AZ
+199,C-0199,Prairie Builders,Manufacturer,UT
+200,C-0200,Summit Contractors,Contractor,AZ
+201,C-0201,Iron Machining,Manufacturer,CO
+202,C-0202,Lakeshore Fabrication,Manufacturer,NV
+203,C-0203,Maple Fabrication,Distributor,AZ
+204,C-0204,Silver Creek Metalworks,Manufacturer,WA
+205,C-0205,Redwood Metalworks,Distributor,CA
+206,C-0206,Cedar Logistics,Contractor,UT
+207,C-0207,Silver Creek Plumbing,Contractor,NV
+208,C-0208,Lakeshore Machining,Manufacturer,AZ
+209,C-0209,Beacon Plumbing,Contractor,WA
+210,C-0210,Keystone Plumbing,Contractor,OR
+211,C-0211,Beacon Electric,Manufacturer,NV
+212,C-0212,Harbor Contractors,Manufacturer,OR

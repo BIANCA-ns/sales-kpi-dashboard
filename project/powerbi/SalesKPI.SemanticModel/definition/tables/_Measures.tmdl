@@ -1,0 +1,419 @@
+/// All measures. Definitions follow sql/04_kpis.sql and docs/metric_dictionary.md.
+table _Measures
+
+	/// Net amount of Completed sale lines, dated by sale date. Excludes Cancelled, Returned and Pending.
+	measure 'Net Revenue' =
+			CALCULATE ( SUM ( fact_sales[net_amount] ), KEEPFILTERS ( fact_sales[is_valid_sale] = 1 ) )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Official KPIs
+
+	/// Monthly regional targets, each counted once. Does not react to product, customer or salesperson filters.
+	measure 'Target' =
+			SUM ( fact_targets[target_amount] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Official KPIs
+
+	/// Total revenue / total target. Blank when a filter has no target at that level (manager, product or customer).
+	measure 'Attainment %' =
+			IF ( [Target Is Comparable], DIVIDE ( [Net Revenue], [Target] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Official KPIs
+
+	/// Net revenue minus target. Negative = below target.
+	measure 'Gap to Target' =
+			IF ( [Target Is Comparable] && NOT ISBLANK ( [Target] ), [Net Revenue] - [Target] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 1 Official KPIs
+
+	/// Change against the same number of months immediately before. A partial month is compared with the same days of the earlier month.
+	measure 'Change vs Prior %' =
+			VAR PriorRevenue = [Prior Period Revenue]
+			RETURN
+			    IF ( NOT ISBLANK ( PriorRevenue ), DIVIDE ( [Net Revenue] - PriorRevenue, PriorRevenue ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Official KPIs
+
+	/// Distinct known customers with at least one valid sale in the selected period. Cannot be added across months.
+	measure 'Active Customers' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_sales[customer_key] ),
+			    KEEPFILTERS ( fact_sales[is_valid_sale] = 1 ),
+			    KEEPFILTERS ( fact_sales[customer_key] <> 0 )
+			)
+		formatString: #,0
+		displayFolder: 1 Official KPIs
+
+	/// Target expected by the last loaded day: each month target x elapsed business days / business days in the month (US federal holidays excluded).
+	measure 'Expected to Date' =
+			VAR ThroughDate = [Data Through]
+			RETURN
+			    SUMX (
+			        VALUES ( dim_date[month_start] ),
+			        VAR TotalDays = CALCULATE ( SUM ( dim_date[is_business_day] ) )
+			        VAR ElapsedDays =
+			            CALCULATE (
+			                SUMX (
+			                    FILTER ( dim_date, dim_date[date] <= ThroughDate ),
+			                    dim_date[is_business_day]
+			                )
+			            )
+			        RETURN
+			            [Target] * DIVIDE ( ElapsedDays, TotalDays )
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 2 Month in progress
+
+	/// Net revenue / Expected to Date. Equals Attainment % once the month is closed.
+	measure 'Pace Attainment %' =
+			IF ( [Target Is Comparable], DIVIDE ( [Net Revenue], [Expected to Date] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Month in progress
+
+	/// On target >= 100% of pace, Watch 95% to 99.9%, Below target < 95%.
+	measure 'Status' =
+			VAR Pace = [Pace Attainment %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Pace ), BLANK (),
+			        Pace >= 1, "On target",
+			        Pace >= 0.95, "Watch",
+			        "Below target"
+			    )
+		displayFolder: 2 Month in progress
+
+	/// Font color for Status. The label always carries the meaning; color only supports it.
+	measure 'Status Color' =
+			SWITCH (
+			    [Status],
+			    "On target", "#3CC4B0",
+			    "Watch", "#E3C062",
+			    "Below target", "#F09A68"
+			)
+		displayFolder: 2 Month in progress
+
+	/// Net revenue of the comparison window. Assumes the selected months are consecutive.
+	measure 'Prior Period Revenue' =
+			VAR PeriodStart = MIN ( dim_date[date] )
+			VAR EndDate = MIN ( MAX ( dim_date[date] ), [Data Through] )
+			VAR MonthCount = DATEDIFF ( PeriodStart, MAX ( dim_date[date] ), MONTH ) + 1
+			VAR PriorStart = EDATE ( PeriodStart, - MonthCount )
+			VAR PriorEnd =
+			    IF (
+			        EndDate = EOMONTH ( EndDate, 0 ),
+			        EOMONTH ( EndDate, - MonthCount ),
+			        EDATE ( EndDate, - MonthCount )
+			    )
+			VAR CalendarStart = CALCULATE ( MIN ( dim_date[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN
+			    IF (
+			        PriorStart >= CalendarStart,
+			        CALCULATE ( [Net Revenue], DATESBETWEEN ( dim_date[date], PriorStart, PriorEnd ) )
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Helpers
+
+	/// FALSE when a filter reaches a level that has no target.
+	measure 'Target Is Comparable' =
+			NOT (
+			    ISCROSSFILTERED ( dim_salesperson )
+			        || ISCROSSFILTERED ( dim_product )
+			        || ISCROSSFILTERED ( dim_customer )
+			)
+		displayFolder: 3 Helpers
+
+	/// Date of the latest sale loaded.
+	measure 'Data Through' =
+			CALCULATE ( MAX ( load_info[data_through] ), REMOVEFILTERS ( load_info ) )
+		formatString: mmm d, yyyy
+		displayFolder: 3 Helpers
+
+	/// When the source was exported (US Eastern time).
+	measure 'Last Refresh' =
+			CALCULATE ( MAX ( load_info[refreshed_at] ), REMOVEFILTERS ( load_info ) )
+		formatString: mmm d, yyyy h:mm AM/PM
+		displayFolder: 3 Helpers
+
+	/// Official monthly ledger. Closed months only.
+	measure 'Finance Revenue' =
+			SUM ( fact_finance[finance_revenue] )
+		formatString: \$#,0.00
+		displayFolder: 4 Reconciliation
+
+	/// Dashboard minus Finance, closed months only.
+	measure 'Difference vs Finance' =
+			SUMX (
+			    VALUES ( dim_date[month_start] ),
+			    VAR Ledger = [Finance Revenue]
+			    RETURN
+			        IF ( NOT ISBLANK ( Ledger ), [Net Revenue] - Ledger )
+			)
+		formatString: \$#,0.00;-\$#,0.00;\$0.00
+		displayFolder: 4 Reconciliation
+
+	/// Match when every closed region-month in the selection is within $1 of Finance.
+	measure 'Reconciliation Result' =
+			VAR OpenItems =
+			    COUNTROWS (
+			        FILTER (
+			            CROSSJOIN ( VALUES ( dim_date[month_start] ), VALUES ( dim_region[region_key] ) ),
+			            ABS ( [Difference vs Finance] ) > 1
+			        )
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Finance Revenue] ), "Not closed yet",
+			        OpenItems > 0, "Investigate",
+			        "Match"
+			    )
+		displayFolder: 4 Reconciliation
+
+	/// Net revenue minus prior period revenue, in dollars. Blank when the earlier period is outside the data.
+	measure 'Change vs Prior' =
+			VAR PeriodHasPrior =
+			    NOT ISBLANK (
+			        CALCULATE (
+			            [Prior Period Revenue],
+			            REMOVEFILTERS ( dim_salesperson ),
+			            REMOVEFILTERS ( dim_customer ),
+			            REMOVEFILTERS ( dim_product )
+			        )
+			    )
+			VAR CurrentRevenue = [Net Revenue]
+			VAR PriorRevenue = [Prior Period Revenue]
+			RETURN
+			    IF (
+			        PeriodHasPrior
+			            && NOT ( ISBLANK ( CurrentRevenue ) && ISBLANK ( PriorRevenue ) ),
+			        CurrentRevenue - PriorRevenue
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 3 Helpers
+
+	/// Active customers of the same comparison window used by Prior Period Revenue.
+	measure 'Prior Active Customers' =
+			VAR PeriodStart = MIN ( dim_date[date] )
+			VAR PeriodEnd = MIN ( MAX ( dim_date[date] ), [Data Through] )
+			VAR MonthCount = DATEDIFF ( PeriodStart, MAX ( dim_date[date] ), MONTH ) + 1
+			VAR PriorStart = EDATE ( PeriodStart, - MonthCount )
+			VAR PriorEnd =
+			    IF (
+			        PeriodEnd = EOMONTH ( PeriodEnd, 0 ),
+			        EOMONTH ( PeriodEnd, - MonthCount ),
+			        EDATE ( PeriodEnd, - MonthCount )
+			    )
+			VAR CalendarStart = CALCULATE ( MIN ( dim_date[date] ), REMOVEFILTERS ( dim_date ) )
+			RETURN
+			    IF (
+			        PriorStart >= CalendarStart,
+			        CALCULATE ( [Active Customers], DATESBETWEEN ( dim_date[date], PriorStart, PriorEnd ) )
+			    )
+		formatString: #,0
+		displayFolder: 3 Helpers
+
+	/// TRUE for the last 12 months loaded, including the month in progress.
+	measure 'Is Trend Month' =
+			VAR LastMonth = EOMONTH ( [Data Through], -1 ) + 1
+			VAR ThisMonth = MAX ( dim_date[month_start] )
+			RETURN
+			    ThisMonth > EDATE ( LastMonth, -12 )
+			        && ThisMonth <= LastMonth
+		displayFolder: 5 Chart helpers
+
+	/// Net Revenue, shown only for the last 12 months.
+	measure 'Trend Net Revenue' =
+			IF ( [Is Trend Month], [Net Revenue] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Chart helpers
+
+	/// Trend Net Revenue of the months at 95% of pace or more. Drawn in green.
+	measure 'Trend Revenue on Track' =
+			VAR Pace = [Pace Attainment %]
+			RETURN
+			    IF ( ISBLANK ( Pace ) || Pace >= 0.95, [Trend Net Revenue] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Chart helpers
+
+	/// Trend Net Revenue of the months below 95% of pace. Drawn in orange.
+	measure 'Trend Revenue Below 95%' =
+			VAR Pace = [Pace Attainment %]
+			RETURN
+			    IF ( NOT ISBLANK ( Pace ) && Pace < 0.95, [Trend Net Revenue] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Chart helpers
+
+	/// Target, shown only for the last 12 months.
+	measure 'Trend Target' =
+			IF ( [Is Trend Month], [Target] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Chart helpers
+
+	/// Orange below 95% of pace, green otherwise. The number is always shown next to the bar or in the tooltip.
+	measure 'Bar Color' =
+			VAR Pace = [Pace Attainment %]
+			RETURN
+			    IF ( NOT ISBLANK ( Pace ) && Pace < 0.95, "#D9733A", "#1FA392" )
+		displayFolder: 5 Chart helpers
+
+	/// Orange for a drop, green for growth.
+	measure 'Change Color' =
+			IF ( [Change vs Prior] < 0, "#D9733A", "#1FA392" )
+		displayFolder: 5 Chart helpers
+
+	/// Small text under Net revenue.
+	measure 'Note Target' =
+			IF (
+			    ISBLANK ( [Target] ),
+			    "No target in this selection",
+			    "Target " & FORMAT ( [Target], "\$#,0", "en-US" )
+			)
+		displayFolder: 6 Text for cards
+
+	/// Closed region-months more than $1 away from Finance.
+	measure 'Open Items' =
+			COUNTROWS (
+			    FILTER (
+			        CROSSJOIN ( VALUES ( dim_date[month_start] ), VALUES ( dim_region[region_key] ) ),
+			        ABS ( [Difference vs Finance] ) > 1
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: 4 Reconciliation
+
+	/// Closed region-months within $1 of Finance, out of all closed region-months.
+	measure 'Region-Months Matched' =
+			VAR ClosedItems =
+			    COUNTROWS (
+			        FILTER (
+			            CROSSJOIN ( VALUES ( dim_date[month_start] ), VALUES ( dim_region[region_key] ) ),
+			            NOT ISBLANK ( [Finance Revenue] )
+			        )
+			    )
+			RETURN
+			    FORMAT ( ClosedItems - [Open Items], "0" ) & " of " & FORMAT ( ClosedItems, "0" )
+		displayFolder: 4 Reconciliation
+
+	/// Lists the open region-months.
+	measure 'Note Open Items' =
+			VAR OpenList =
+			    FILTER (
+			        CROSSJOIN ( VALUES ( dim_date[month_start] ), VALUES ( dim_region[region_name] ) ),
+			        ABS ( [Difference vs Finance] ) > 1
+			    )
+			RETURN
+			    IF (
+			        ISEMPTY ( OpenList ),
+			        "Nothing open",
+			        CONCATENATEX (
+			            OpenList,
+			            dim_region[region_name] & " " & FORMAT ( dim_date[month_start], "mmm yyyy", "en-US" ),
+			            ", ",
+			            dim_date[month_start], ASC
+			        )
+			    )
+		displayFolder: 6 Text for cards
+
+	/// Orange while something is open.
+	measure 'Note Open Items Color' =
+			IF ( [Open Items] > 0, "#F09A68", "#A9B8D3" )
+		displayFolder: 6 Text for cards
+
+	/// Sale lines without an amount. Excluded from revenue until Sales Ops fills them.
+	measure 'Lines on Hold' =
+			CALCULATE ( SUM ( quality_log[rows_affected] ), quality_log[issue] = "Missing amount" )
+		formatString: #,0
+		displayFolder: 4 Reconciliation
+
+	/// Pace Attainment %, shown only for the last 12 months.
+	measure 'Trend Pace %' =
+			IF ( [Is Trend Month], [Pace Attainment %] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Chart helpers
+
+	/// Difference vs Finance, shown only for the last 12 months.
+	measure 'Trend Difference' =
+			IF ( [Is Trend Month], [Difference vs Finance] )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 5 Chart helpers
+
+	/// Change in dollars with an arrow.
+	measure 'Note Change' =
+			VAR Difference = [Net Revenue] - [Prior Period Revenue]
+			RETURN
+			    IF (
+			        ISBLANK ( [Prior Period Revenue] ),
+			        "No prior period",
+			        IF ( Difference < 0, "▼ ", "▲ " ) & FORMAT ( ABS ( Difference ), "\$#,0", "en-US" )
+			    )
+		displayFolder: 6 Text for cards
+
+	/// Orange for a drop, green for growth.
+	measure 'Note Change Color' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Prior Period Revenue] ), "#A9B8D3",
+			    [Net Revenue] < [Prior Period Revenue], "#F09A68",
+			    "#3CC4B0"
+			)
+		displayFolder: 6 Text for cards
+
+	/// Change in active customers with an arrow.
+	measure 'Note Customers' =
+			VAR Difference = [Active Customers] - [Prior Active Customers]
+			RETURN
+			    IF (
+			        ISBLANK ( [Prior Active Customers] ),
+			        "No prior period",
+			        IF ( Difference < 0, "▼ ", "▲ " ) & FORMAT ( ABS ( Difference ), "#,0", "en-US" )
+			    )
+		displayFolder: 6 Text for cards
+
+	/// Orange for a drop, green for growth.
+	measure 'Note Customers Color' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Prior Active Customers] ), "#A9B8D3",
+			    [Active Customers] < [Prior Active Customers], "#F09A68",
+			    "#3CC4B0"
+			)
+		displayFolder: 6 Text for cards
+
+	/// Finance check as a symbol, last 12 months. Follows Reconciliation Result.
+	measure 'Check Mark' =
+			IF (
+			    [Is Trend Month],
+			    SWITCH ( [Reconciliation Result], "Match", "✓", "Investigate", "!", "•" )
+			)
+		displayFolder: 5 Chart helpers
+
+	/// Cell color that goes with Check Mark.
+	measure 'Check Color' =
+			SWITCH ( [Reconciliation Result], "Match", "#1FA392", "Investigate", "#D9733A", "#22395F" )
+		displayFolder: 5 Chart helpers
+
+	/// Symbol color that goes with Check Mark.
+	measure 'Check Font Color' =
+			IF ( [Reconciliation Result] = "Not closed yet", "#A9B8D3", "#071022" )
+		displayFolder: 5 Chart helpers
+
+	/// Rows affected by each data-quality issue.
+	measure 'Rows Affected' =
+			SUM ( quality_log[rows_affected] )
+		formatString: #,0
+		displayFolder: 4 Reconciliation
+
+	/// How the issue was treated. Shown as a tooltip.
+	measure 'What We Did' =
+			SELECTEDVALUE ( quality_log[treatment] )
+		displayFolder: 4 Reconciliation
+
+	column placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [placeholder = text], {})

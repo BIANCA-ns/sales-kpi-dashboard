@@ -1,0 +1,22 @@
+salesperson_id,salesperson_name,manager_name,region_id,active_from,active_to
+S01,Avery Collins,Dana Whitfield,1,2023-01-01,
+S02,Jordan Pike,Dana Whitfield,1,2023-01-01,
+S03,Riley Novak,Dana Whitfield,1,2023-01-01,
+S04,Casey Lindgren,Morgan Ellery,1,2023-01-01,
+S05,Quinn Barros,Morgan Ellery,1,2023-01-01,
+S06,Taylor Okafor,Morgan Ellery,1,2023-01-01,
+S07,Reese Calloway,Jamie Prescott,2,2023-01-01,
+S08,Emerson Vance,Jamie Prescott,2,2023-01-01,
+S09,Skyler Boone,Jamie Prescott,2,2023-01-01,
+S10,Hayden Marsh,Jamie Prescott,2,2023-01-01,2026-03-31
+S10,Hayden Marsh,Morgan Ellery,1,2026-04-01,
+S11,Parker Dillon,Robin Castellano,2,2023-01-01,
+S12,Rowan Tate,Robin Castellano,2,2023-01-01,
+S13,Finley Ashworth,Robin Castellano,2,2023-01-01,
+S14,Sawyer Lund,Robin Castellano,2,2023-01-01,
+S15,Drew Nakamura,Alex Thornbury,3,2023-01-01,
+S16,Blake Ferrer,Alex Thornbury,3,2023-01-01,2026-08-31
+S17,Kendall Rhodes,Alex Thornbury,3,2023-01-01,
+S18,Peyton Sloan,Sam Okonkwo,3,2023-01-01,
+S19,Lane Whitaker,Sam Okonkwo,3,2023-01-01,2026-09-30
+S20,Marlow Greer,Sam Okonkwo,3,2023-01-01,

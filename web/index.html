@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales KPI dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060D1F;--bg2:#0B1A38;--panel:#14264A;--panel2:#0F1D3A;--line:#24406E;--cell:#22395F;--ink:#F4F7FC;--mut:#A9B8D3;--good:#1FA392;--bad:#D9733A;--up:#3CC4B0;--down:#F09A68;--blue:#4F8BEB;--on:#1E3A6E;--target:#C9D6EE;--dark:#071022}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg2),var(--bg)) fixed var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:28px;line-height:1.15;text-wrap:balance}h2{font-size:15px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--target);outline-offset:2px}
+[hidden]{display:none!important}
+nav{position:fixed;inset:0 auto 0 0;width:92px;background:#0A1630;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding:96px 10px 18px;z-index:5}
+nav a{display:grid;justify-items:center;gap:4px;padding:10px 0;border-radius:12px;color:var(--mut);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--ink);background:#12244a}nav a[aria-current]{background:var(--on);color:var(--ink);font-weight:600}
+nav p{margin-top:auto;text-align:center;font-size:12px;color:var(--mut)}nav b{display:block;white-space:nowrap;color:var(--ink);font-weight:600}nav p+p{margin-top:8px}
+main{margin-left:92px;padding:18px 24px 24px;max-width:1500px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;min-height:66px}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,150px));gap:10px}
+label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 10px;width:100%}
+select.set{border-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:linear-gradient(var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px}
+.card{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:98px}
+.card>span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:var(--on);color:#9CC0FA}
+.card b{display:block;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}.card b.s{font-size:19px}.card small{display:block;font-size:13px;color:var(--mut)}
+.card .up{color:var(--up)}.card .down{color:var(--down)}
+.page{display:grid;gap:14px;flex:1;grid-template-rows:minmax(250px,1fr) minmax(240px,1fr)}
+.panel{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.key i.l{height:3px;width:16px;vertical-align:3px}
+#overview{grid-template-columns:repeat(12,minmax(0,1fr))}#overview>:nth-child(1){grid-column:span 8}#overview>:nth-child(2){grid-column:span 4}#overview>:nth-child(3){grid-column:span 5}#overview>:nth-child(4){grid-column:span 7}
+#team{grid-template-columns:repeat(2,minmax(0,1fr))}#team>:first-child{grid-row:span 2}
+#trust{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(250px,1fr)}#trust>:first-child{grid-column:1/-1}
+.plot{flex:1;min-height:190px;position:relative}.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{fill:var(--mut);font-size:12.5px}svg .sel{fill:var(--ink);font-weight:700}
+svg [data-m]{cursor:pointer}svg [data-m]:hover .hit{fill:#ffffff12}svg [data-m]:focus-visible{outline-offset:-2px}
+#gauge{display:grid;place-items:center;flex:1}#gauge svg{width:100%;max-width:340px;max-height:250px}#gauge .n{fill:var(--ink);font-size:44px;font-weight:600}
+.none{margin:auto;text-align:center;color:var(--mut);max-width:26ch}
+.rows{flex:1;display:grid;align-content:space-evenly;gap:6px}
+.reg{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;border-radius:8px;font-size:14px}
+.reg:focus-visible{outline:2px solid var(--target);outline-offset:2px}.reg:hover .bar{filter:brightness(1.12)}
+.trk{position:relative;height:42px}.bar{position:absolute;inset-block:0;left:0;border-radius:0 5px 5px 0;transform-origin:left;animation:g .45s ease-out}
+.val{position:absolute;line-height:42px;padding-right:10px;color:var(--dark);font-weight:700}
+.trk u{position:absolute;inset-block:-9px;border-left:2.5px dashed var(--ink)}
+@keyframes g{from{transform:scaleX(0)}}
+.div{display:grid;grid-template-columns:var(--n,150px) minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px;min-height:23px}
+.div>span:first-child{text-align:right;line-height:1.15}.div>div{position:relative;height:19px}.div i{position:absolute;inset-block:0;animation:g .45s ease-out}
+.div em{position:absolute;top:0;line-height:19px;font-style:normal;font-size:13px;white-space:nowrap;padding:0 6px;font-variant-numeric:tabular-nums}
+.div:hover{background:#ffffff0d;border-radius:5px}
+.scroll{flex:1 1 200px;overflow-y:auto;align-content:start;grid-auto-rows:max-content;gap:2px;scrollbar-color:var(--line) transparent}
+.grid{display:grid;grid-template-columns:60px repeat(12,minmax(0,1fr));gap:4px;font-size:13px;color:var(--mut);text-align:center;align-items:center}
+.grid b{color:var(--ink);text-align:left;font-weight:600;font-size:14px}.grid i{font-style:normal;height:40px;display:grid;place-items:center;border-radius:5px;background:var(--cell);font-size:17px}
+.grid .ok{background:var(--good);color:var(--dark)}.grid .no{background:var(--bad);color:var(--dark);font-weight:700}
+.iss{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13.5px}.iss>span:first-child{text-align:right;line-height:1.2}.iss i{display:block;height:19px;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left;animation:g .45s ease-out}.iss:hover{background:#ffffff0d;border-radius:5px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#F4F7FC;color:#071022;padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.5;display:none;white-space:pre-line;max-width:260px;box-shadow:0 6px 24px #0008}
+@media(max-width:1100px){header{align-items:start}form{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){nav{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px 10px;border:0;border-top:1px solid var(--line)}nav a{flex:1;padding:6px 0}nav p{display:none}
+main{margin:0;padding:16px 14px 92px;gap:12px}h1{font-size:25px}header{min-height:0}form{grid-template-columns:1fr 1fr}select{font-size:16px}
+.kpis{gap:10px}.card{padding:12px;gap:10px;min-height:0;align-items:start;flex-direction:column}.card>span{width:36px;height:36px}.card b{font-size:21px}.card b.s{font-size:16px}
+.page,#overview,#team,#trust{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.page>.panel{grid-column:1/-1!important;grid-row:auto!important}.plot{min-height:230px;flex:none}.scroll{max-height:300px}.div{--n:118px;font-size:13px}
+.grid{grid-template-columns:44px repeat(12,minmax(0,1fr));gap:2px}.grid span{font-size:12px;overflow:hidden}.grid i{height:36px;font-size:14px;border-radius:3px}.iss{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
+.foot{display:none;font-size:13px;color:var(--mut);text-align:center}@media(max-width:760px){.foot{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<nav aria-label="Pages" id="nav"></nav>
+<main>
+<header><h1 id="ttl"></h1><form id="filters" onsubmit="return false"><label>Month<select id="f-month"></select></label><label>Region<select id="f-region"></select></label><label>Manager<select id="f-manager"></select></label><label>Product category<select id="f-category"></select></label></form></header>
+<div class="kpis" id="kpis"></div>
+<div class="page" id="overview">
+<section class="panel"><div class="head"><h2 id="h-month"></h2><div class="key" id="k-month"></div></div><div class="plot"><svg id="c-month"></svg></div></section>
+<section class="panel"><h2>Target reached</h2><div id="gauge"></div></section>
+<section class="panel"><h2 id="h-region"></h2><div class="rows" id="c-region"></div></section>
+<section class="panel"><div class="head"><h2 id="h-start"></h2><div class="key" id="k-start"></div></div><div class="plot"><svg id="c-start"></svg></div></section>
+</div>
+<div class="page" id="team" hidden>
+<section class="panel"><div class="head"><h2>Salespeople</h2><div class="key"><span><i style="background:var(--bad)"></i>Sold less</span><span><i style="background:var(--good)"></i>Sold more</span></div></div><div class="rows" id="c-rep"></div></section>
+<section class="panel"><h2>Products</h2><div class="rows" id="c-product"></div></section>
+<section class="panel"><h2>Customers, largest drops first</h2><div class="rows scroll" id="c-customer" tabindex="0" aria-label="Customers, largest drops first"></div></section>
+</div>
+<div class="page" id="trust" hidden>
+<section class="panel"><div class="head"><h2>Does it match Finance?</h2><div class="key"><span><i style="background:var(--good)"></i>✓ Match</span><span><i style="background:var(--bad)"></i>! Investigate</span><span><i style="background:var(--cell)"></i>• Month still open</span></div></div><div class="grid" id="c-grid"></div></section>
+<section class="panel"><h2>Difference vs. Finance</h2><div class="plot"><svg id="c-diff"></svg></div></section>
+<section class="panel"><h2>Problems found in the source</h2><div class="rows" id="c-issue"></div></section>
+</div>
+<p class="foot" id="foot"></p>
+</main><div id="tip"></div>
+<script src="data.js"></script>
+<script>
+{
+const D=window.DATA,$=i=>document.getElementById(i);
+const usd=v=>(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US'),usdK=v=>(v<0?'-':'')+'$'+Math.round(Math.abs(v)/1000)+'K';
+const pct=v=>v==null?'n/a':(v*100).toFixed(1)+'%',spct=v=>v==null?'n/a':(v>0?'+':'')+pct(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const months=[...new Set(D.dates.map(d=>d.slice(0,7)))],mon=m=>MN[m.slice(5)-1],label=m=>mon(m)+' '+m.slice(0,4);
+const day=d=>`${MN[d.slice(5,7)-1]} ${+d.slice(8)}, ${d.slice(0,4)}`;
+const first={},last={};D.dates.forEach((d,i)=>{const m=d.slice(0,7);first[m]??=i;last[m]=i});
+const through=D.dates.indexOf(D.load.data_through),cur=months[months.length-1];
+const share=m=>{let e=0,t=0;for(let i=first[m];i<=last[m];i++){t+=D.business[i];if(i<=through)e+=D.business[i]}return e/t};
+const tgt={};D.targets.forEach(([m,r,v])=>tgt[m.slice(0,7)+r]=v);
+const rec={};D.recon.forEach(r=>rec[r.month_start.slice(0,7)+r.region_name]=r);
+
+// The KPI definitions of sql/04_kpis.sql. from/to are month indexes; region/manager/category are indexes or null.
+function windowOf(a,b){const n=b-a+1,s=first[months[a]],e=Math.min(last[months[b]],through),pa=a-n,pb=b-n;let w={s,e};
+  if(pa>=0){const day=+D.dates[e].slice(8),whole=e===last[months[b]];w.ps=first[months[pa]];w.pe=whole?last[months[pb]]:Math.min(first[months[pb]]+day-1,last[months[pb]])}return w}
+function lines(f){return D.sales.filter(x=>(f.region==null||x[1]===f.region)&&(f.manager==null||x[2]===f.manager)&&(f.category==null||x[3]===f.category))}
+function kpi(f){const w=windowOf(f.from,f.to),c=new Set,pc=new Set;let rev=0,prior=0;
+  for(const x of lines(f)){if(x[0]>=w.s&&x[0]<=w.e){rev+=x[5];if(x[4])c.add(x[4])}if(w.ps!=null&&x[0]>=w.ps&&x[0]<=w.pe){prior+=x[5];if(x[4])pc.add(x[4])}}
+  let target=0,exp=0;for(let i=f.from;i<=f.to;i++)D.regions.forEach((_,r)=>{if(f.region==null||f.region===r){const t=tgt[months[i]+r];target+=t;exp+=t*share(months[i])}});
+  rev/=100;prior=w.ps==null?null:prior/100;const cmp=f.manager==null&&f.category==null;
+  return{net_revenue:rev,target,attainment:cmp?rev/target:null,expected_to_date:exp,pace_attainment:cmp?rev/exp:null,prior_revenue:prior,change_vs_prior:prior?rev/prior-1:null,active_customers:c.size,prior_active_customers:pc.size}}
+// Change in dollars against the prior period, by one column of the sales rows. Empty when there is no prior period.
+function movers(f,col,names){const w=windowOf(f.from,f.to),o={};if(w.ps==null)return[];
+  for(const x of lines(f)){const now=x[0]>=w.s&&x[0]<=w.e,was=x[0]>=w.ps&&x[0]<=w.pe;if(now||was){const g=o[x[col]]??=[0,0];g[now?0:1]+=x[5]}}
+  return Object.entries(o).map(([i,[c,p]])=>({name:names[i],now:c/100,prior:p/100,change:(c-p)/100})).sort((a,b)=>a.change-b.change)}
+window.kpi=kpi;window.movers=movers;window.monthIndex=m=>months.indexOf(m);
+
+const icon={grid:'<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/>',
+people:'<circle cx="9" cy="8" r="3.600"/><path d="M2.500 20c0-4 2.800-6.300 6.500-6.300s6.500 2.300 6.500 6.300M15.500 4.800a3.500 3.500 0 010 6.500M18 14.300c2.200.8 3.500 2.800 3.500 5.700"/>',
+check:'<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/>',
+dollar:'<circle cx="12" cy="12" r="9.500"/><path d="M15 8.800c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .8-3 2.200 0 3.200 6.200 1.500 6.200 4.800 0 1.500-1.400 2.400-3.200 2.400-1.500 0-2.700-.6-3.300-1.700M12 5.300v13.400"/>',
+flag:'<path d="M5 21V4M5 4.500c4-2.500 7 2 13.500-.5v9.500c-6.500 2.500-9.500-2-13.500.5"/>',down:'<path d="M3 6l6.500 6.500 4-4L21 16M21 10.500V16h-5.500"/>',up:'<path d="M3 18l6.500-6.500 4 4L21 8M21 13.500V8h-5.500"/>',
+cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',alert:'<path d="M12 3.500l9 16H3zM12 10v4.500M12 17v.2"/>',clock:'<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2.500"/>'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
+const card=([ic,big,name,note,tone,small])=>`<div class="card"><span>${svg(ic)}</span><div><b${small?' class="s"':''}>${big}</b><small>${name}</small>${note?`<small class="${tone||''}">${note}</small>`:''}</div></div>`;
+const tipOf=t=>`data-tip="${esc(t)}" aria-label="${esc(t.replace(/\n/g,', '))}"`;
+const pages={overview:['grid','Overview','Did we hit the target?'],team:['people','Team','Who explains the change?'],trust:['check','Trust','Can I trust these numbers?']};
+const RC=['#4F8BEB','#B8892B','#D0659A'];
+
+const L=months.length,S={month:L-2,region:null,manager:null,category:null};let page='overview';
+const fill=(id,arr,all)=>$(id).innerHTML=(all?`<option value="">${all}</option>`:'')+arr.map(([t,i])=>`<option value="${i}">${esc(t)}</option>`).join('');
+const ix=a=>a.map((t,i)=>[t,i]);
+fill('f-month',ix(months.map(label)).reverse());fill('f-region',ix(D.regions),'All');fill('f-manager',ix(D.managers),'All');fill('f-category',ix(D.categories),'All');
+for(const k in S)$('f-'+k).onchange=e=>{S[k]=e.target.value===''?null:+e.target.value;draw()};
+
+const good=p=>p==null||p>=.95,tone=v=>v<0?'down':'up',arrow=v=>v<0?'▼ ':'▲ ';
+const filt=(m,o)=>({from:m,to:m,region:S.region,manager:S.manager,category:S.category,...o});
+const year=()=>{const a=S.month<12?0:12;return months.slice(a,a+12).map((m,i)=>({m,i:a+i}))};
+
+function draw(){
+  $('nav').innerHTML=Object.entries(pages).map(([k,p])=>`<a href="#${k}"${k===page?' aria-current="page"':''}>${svg(p[0])}${p[1]}</a>`).join('')+`<p>Data through<b>${day(D.load.data_through)}</b></p><p>Synthetic data</p>`;
+  $('ttl').textContent=pages[page][2];$('foot').textContent=`Data through ${day(D.load.data_through)}. Synthetic data.`;
+  $('filters').hidden=page==='trust';for(const k in pages)$(k).hidden=k!==page;
+  for(const k in S){$('f-'+k).value=S[k]??'';$('f-'+k).classList.toggle('set',k!=='month'&&S[k]!=null)}
+  ({overview,team,trust})[page]();
+}
+function change(k){return k.prior_revenue==null?['No prior period','']:[arrow(k.net_revenue-k.prior_revenue)+usd(Math.abs(k.net_revenue-k.prior_revenue)),tone(k.net_revenue-k.prior_revenue)]}
+function customers(k){const d=k.active_customers-k.prior_active_customers;return['people',k.active_customers,'Active customers',...(k.prior_revenue==null?['No prior period','']:d?[arrow(d)+Math.abs(d),tone(d)]:['No change',''])]}
+const trendIcon=k=>k.change_vs_prior>=0&&k.change_vs_prior!=null?'up':'down';
+
+function overview(){
+  const k=kpi(filt(S.month)),cmp=k.attainment!=null,open=months[S.month]===cur,gap=k.net_revenue-k.target;
+  $('kpis').innerHTML=[['dollar',usd(k.net_revenue),'Net revenue',cmp?'Target '+usd(k.target):''],['flag',cmp?usd(gap):'n/a','Gap to target',!cmp?'Targets are set by region':open?usd(k.expected_to_date)+' expected by now':''],[trendIcon(k),spct(k.change_vs_prior),'Change vs. prior period',...change(k)],customers(k)].map(card).join('');
+  monthChart(cmp);gauge(k,open);regions(cmp);starts(cmp);
+}
+function axis(el,rows,min,max,step,fmt,l=54,b=24,t=8){const W=el.clientWidth,H=el.clientHeight,y=v=>t+(H-b-t)*(1-(v-min)/(max-min)),bw=(W-l)/rows.length;let s='';
+  for(let v=min;v<=max+step/1e3;v+=step)s+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+  rows.forEach((r,i)=>s+=`<text x="${l+i*bw+bw/2}" y="${H-4}" text-anchor="middle"${r.i===S.month&&page==='overview'?' class="sel"':''}>${bw<30?mon(r.m)[0]:mon(r.m)}</text>`);
+  return{W,H,y,bw,l,b,s}}
+const niceStep=top=>[5e3,1e4,2e4,2.5e4,5e4,1e5,2e5,2.5e5,5e5].find(s=>top/s<=3.2)||1e6;
+const axisUsd=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v?'$'+v/1000+'K':'$0';
+function monthChart(cmp){
+  const el=$('c-month'),rows=year().map(r=>({...r,...kpi(filt(r.i))})),top=Math.max(...rows.map(r=>Math.max(r.net_revenue,cmp?r.target:0)))||1,step=niceStep(top);
+  const a=axis(el,rows,0,top*1.06,step,axisUsd),q=Math.min(46,a.bw*.74);let s=a.s;
+  rows.forEach((r,i)=>{const x=a.l+i*a.bw,X=x+(a.bw-q)/2,Y=a.y(r.net_revenue),h=a.y(0)-Y,c=Math.min(4,h);
+    s+=`<g data-m="${r.i}" tabindex="0" role="button" ${tipOf(`${label(r.m)}${r.m===cur?' (to date)':''}\nNet revenue ${usd(r.net_revenue)}`+(cmp?`\n${r.m===cur?'Full-month target':'Target'} ${usd(r.target)}\n${r.m===cur?'Of expected pace':'Target reached'} ${pct(r.pace_attainment)}`:''))}><rect class="hit" x="${x}" y="0" width="${a.bw}" height="${a.H}" rx="6" fill="transparent"/><path d="M${X} ${a.y(0)}V${Y+c}q0 ${-c} ${c} ${-c}h${q-2*c}q${c} 0 ${c} ${c}V${a.y(0)}z" fill="var(${good(r.pace_attainment)?'--good':'--bad'})"/></g>`});
+  if(cmp){const pt=rows.map((r,i)=>[a.l+i*a.bw+a.bw/2,a.y(r.target)]);s+=`<g pointer-events="none"><polyline points="${pt.join(' ')}" fill="none" stroke="var(--target)" stroke-width="2.500"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--target)"/>`).join('')}</g>`}
+  el.innerHTML=s;$('h-month').textContent='Month by month, '+rows[0].m.slice(0,4)+(rows[11].m===cur?' (Dec to date)':'');
+  $('k-month').innerHTML='<span><i style="background:var(--good)"></i>Net revenue</span>'+(cmp?'<span><i style="background:var(--bad)"></i>Below 95%</span><span><i class="l" style="background:var(--target)"></i>Target</span>':'');
+}
+function gauge(k,open){
+  if(k.attainment==null){$('gauge').innerHTML='<p class="none">Targets are set by region. Clear the manager and product filters to see this.</p>';return}
+  // The arc is the share of the full target. The color follows the pace, so an open month is not judged too early.
+  const v=k.attainment,p=Math.max(0,Math.min(v,1.2))*100,arc='M35 160A115 115 0 0 1 265 160',P=(r,a)=>[150-r*Math.cos(a),160-r*Math.sin(a)],a=Math.PI*100/120,[x1,y1]=P(94,a),[x2,y2]=P(140,a);
+  $('gauge').innerHTML=`<svg viewBox="0 0 300 186" role="img" ${tipOf(`${usd(k.net_revenue)} of ${usd(k.target)}${open?`\n${pct(k.pace_attainment)} of the ${usd(k.expected_to_date)} expected by now`:''}`)}><path d="${arc}" pathLength="120" fill="none" stroke="var(--cell)" stroke-width="36"/><path d="${arc}" pathLength="120" fill="none" stroke="var(${good(k.pace_attainment)?'--good':'--bad'})" stroke-width="36" stroke-dasharray="${p} 200"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.500"/><text x="${x2+2}" y="${y2-6}" text-anchor="middle" style="fill:var(--ink)">100%</text><text class="n" x="150" y="152" text-anchor="middle">${pct(v)}</text><text x="35" y="180" text-anchor="middle">0%</text><text x="265" y="180" text-anchor="middle">120%</text>${open?`<text x="150" y="180" text-anchor="middle">${pct(k.pace_attainment)} of pace</text>`:''}</svg>`;
+}
+function regions(cmp){
+  const rs=D.regions.map((n,r)=>({n,r,...kpi(filt(S.month,{region:r}))})).filter(x=>S.region==null||x.r===S.region),v=x=>cmp?x.attainment:x.net_revenue;rs.sort((a,b)=>cmp?v(a)-v(b):v(b)-v(a));
+  const mx=cmp?Math.max(1.08,...rs.map(v)):Math.max(...rs.map(v))||1;
+  $('h-region').textContent=cmp?'Where is the gap?':'Revenue by region';
+  $('c-region').innerHTML=rs.map(x=>{const w=v(x)/mx*100,t=cmp?pct(v(x)):usd(v(x)),small=w<28;return`<button class="reg" type="button" data-r="${x.r}" ${tipOf(`${x.n}\nNet revenue ${usd(x.net_revenue)}`+(cmp?`\nTarget ${usd(x.target)}\nGap ${usd(x.net_revenue-x.target)}`+(months[S.month]===cur?`\n${pct(x.pace_attainment)} of the pace expected by now`:''):''))}><span>${x.n}</span><div class="trk"><div class="bar" style="width:${w}%;background:var(${good(x.pace_attainment)?'--good':'--bad'})"></div>${small?'':`<span class="val" style="right:${100-Math.min(w,cmp?100/mx:w)}%">${t}</span>`}${small?`<span style="position:absolute;left:calc(${w}% + 8px);line-height:42px">${t}</span>`:''}${cmp?`<u style="left:${100/mx}%"></u>`:''}</div></button>`}).join('');
+}
+function starts(cmp){
+  const el=$('c-start'),yr=year(),rs=D.regions.map((n,r)=>({n,r,v:yr.map(q=>{const k=kpi(filt(q.i,{region:r}));return cmp?k.pace_attainment:k.net_revenue})})).filter(x=>S.region==null||x.r===S.region),all=rs.flatMap(x=>x.v);
+  const step=cmp?.2:niceStep(Math.max(...all)),min=cmp?Math.min(.6,Math.floor(Math.min(...all)*5)/5):0,max=cmp?Math.max(1.2,Math.ceil(Math.max(...all)*5)/5):Math.ceil(Math.max(...all)/step)*step||1,a=axis(el,yr,min,max,step,cmp?v=>Math.round(v*100)+'%':axisUsd);let s=a.s;
+  if(cmp)s+=`<line x1="${a.l}" x2="${a.W}" y1="${a.y(1)}" y2="${a.y(1)}" stroke="var(--ink)" stroke-width="2.500" stroke-dasharray="4 5"/>`;
+  const X=i=>a.l+i*a.bw+a.bw/2;
+  rs.forEach(x=>s+=`<polyline points="${x.v.map((v,i)=>X(i)+','+a.y(v)).join(' ')}" fill="none" stroke="${RC[x.r]}" stroke-width="2.500" stroke-linejoin="round"/>`);
+  yr.forEach((q,i)=>{s+=`<g data-m="${q.i}" tabindex="0" role="button" ${tipOf(label(q.m)+(q.m===cur?' (to date)':'')+rs.map(x=>`\n${x.n} ${cmp?pct(x.v[i]):usd(x.v[i])}`).join(''))}><rect class="hit" x="${a.l+i*a.bw}" y="0" width="${a.bw}" height="${a.H}" rx="6" fill="transparent"/>${q.i===S.month?rs.map(x=>`<circle cx="${X(i)}" cy="${a.y(x.v[i])}" r="5" fill="${RC[x.r]}" stroke="var(--panel2)" stroke-width="2"/>`).join(''):''}</g>`});
+  el.innerHTML=s;$('h-start').textContent=cmp?'When did it start?':'Revenue by region over time';
+  $('k-start').innerHTML=rs.map(x=>`<span><i style="background:${RC[x.r]};border-radius:50%"></i>${x.n}</span>`).join('');
+}
+function team(){
+  const f=filt(S.month),k=kpi(f);
+  $('kpis').innerHTML=[['dollar',usd(k.net_revenue),'Net revenue'],['cal',k.prior_revenue==null?'n/a':usd(k.prior_revenue),'Prior period',months[S.month]===cur?'Same days of '+mon(months[S.month-1]):''],[trendIcon(k),spct(k.change_vs_prior),'Change',...change(k)],customers(k)].map(card).join('');
+  for(const[id,col,names]of[['c-rep',6,D.salespeople],['c-product',3,D.categories],['c-customer',4,D.customers]])diverge($(id),movers(f,col,names));
+}
+function diverge(el,rows){
+  if(!rows.length){el.innerHTML='<p class="none">No earlier month to compare.</p>';return}
+  // Room for the value labels is kept on both sides of the bars.
+  const lo=Math.max(0,-Math.min(...rows.map(r=>r.change))),hi=Math.max(0,...rows.map(r=>r.change)),lab=54,W=Math.max(120,el.clientWidth-(innerWidth<=760?128:160)),room=W-(lo?lab:0)-(hi?lab:0),px=room/((lo+hi)||1),zero=(lo?lab:0)+lo*px;
+  el.innerHTML=rows.map(r=>{const w=Math.max(1,Math.abs(r.change)*px),n=r.change<0;return`<div class="div" role="img" ${tipOf(`${r.name}\nNow ${usd(r.now)}\nPrior ${usd(r.prior)}\nChange ${usd(r.change)}`)}><span>${esc(r.name)}</span><div><i style="left:${n?zero-w:zero}px;width:${w}px;transform-origin:${n?'right':'left'};border-radius:${n?'4px 0 0 4px':'0 4px 4px 0'};background:var(${n?'--bad':'--good'})"></i><em style="${n?`right:${W-zero+w}px`:`left:${zero+w}px`}">${usdK(r.change)}</em></div></div>`}).join('');
+  el.scrollTop=0;
+}
+function trust(){
+  const open=D.recon.filter(r=>r.result!=='Match'),hold=D.quality.find(q=>q.issue==='Missing amount').rows_affected,yr=months.slice(-12).map((m,i)=>({m,i:L-12+i}));
+  $('kpis').innerHTML=[['check',`${D.recon.length-open.length} of ${D.recon.length}`,'Region-months matched'],['alert',open.length,'To investigate',open.map(r=>r.region_name+' '+label(r.month_start.slice(0,7))).join(', '),'down'],['cal',day(D.load.refreshed_at.slice(0,10))+' 6:00 AM','Last refresh (US Eastern)','','',1],['clock',hold,'Sales on hold','No amount in the source']].map(card).join('');
+  $('c-grid').innerHTML='<span></span>'+yr.map(q=>`<span title="${label(q.m)}">${innerWidth<=760?mon(q.m)[0]:mon(q.m)}</span>`).join('')+D.regions.map(n=>`<b>${n}</b>`+yr.map(q=>{const r=rec[q.m+n],ok=r?.result==='Match';return`<i role="img" class="${!r?'':ok?'ok':'no'}" ${tipOf(`${n}, ${label(q.m)}\n`+(r?`Dashboard ${usd(r.dashboard_revenue)}\nFinance ${usd(r.finance_revenue)}\nDifference ${usd(r.difference)}`:'Month still open'))}>${!r?'•':ok?'✓':'!'}</i>`}).join('')).join('');
+  const el=$('c-diff'),rows=yr.slice(0,-1).map(q=>({...q,d:D.regions.reduce((s,n)=>s+rec[q.m+n].difference,0)})),a=axis(el,rows,-5000,5000,5000,v=>(v<0?'-':'')+'$'+Math.abs(v)/1000+'K');let s=a.s;const q=Math.min(46,a.bw*.7);
+  rows.forEach((r,i)=>{const x=a.l+i*a.bw,y=Math.min(a.y(r.d),a.y(0));s+=`<g role="img" ${tipOf(`${label(r.m)}\nDifference ${usd(r.d)}`)}><rect x="${x}" y="0" width="${a.bw}" height="${a.H}" fill="transparent"/>${Math.abs(r.d)>1?`<rect x="${x+(a.bw-q)/2}" y="${y}" width="${q}" height="${Math.abs(a.y(r.d)-a.y(0))}" rx="3" fill="var(--bad)"/>`:''}</g>`});el.innerHTML=s;
+  const iss=[...D.quality].sort((a,b)=>b.rows_affected-a.rows_affected),mx=iss[0].rows_affected;
+  $('c-issue').innerHTML=iss.map(q=>`<div class="iss" role="img" ${tipOf(`${q.issue}\n${q.rows_affected.toLocaleString('en-US')} rows\n${q.treatment}`)}><span>${esc(q.issue)}</span><div><i style="width:max(2px,${q.rows_affected/mx*100}%)"></i></div><span>${q.rows_affected.toLocaleString('en-US')}</span></div>`).join('');
+}
+// Click a month or a region in a chart to filter by it. A second click on the region clears it.
+const pick=e=>{const m=e.target.closest?.('[data-m]'),r=e.target.closest?.('[data-r]');if(m){S.month=+m.dataset.m;const id=m.closest('svg').id;draw();if(e.type==='keydown')document.querySelector(`#${id} [data-m="${S.month}"]`)?.focus()}else if(r){const v=+r.dataset.r;S.region=S.region===v?null:v;draw();document.querySelector(`[data-r="${v}"]`)?.focus({preventScroll:true})}};
+$('overview').addEventListener('click',pick);
+$('overview').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-m]')){e.preventDefault();pick(e)}});
+const tip=$('tip'),show=(e,x,y)=>{const g=e.target.closest?.('[data-tip]');if(!g){tip.style.display='none';return}tip.textContent=g.dataset.tip;tip.style.display='block';const r=g.getBoundingClientRect();x??=r.left+r.width/2;y??=r.top+20;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-10)+'px'};
+addEventListener('pointermove',e=>show(e,e.clientX,e.clientY));addEventListener('pointerdown',e=>show(e,e.clientX,e.clientY));addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e)});addEventListener('focusout',()=>tip.style.display='none');addEventListener('scroll',()=>tip.style.display='none',true);
+const route=()=>{const h=location.hash.slice(1);page=h in pages?h:'overview';draw();scrollTo(0,0)};addEventListener('hashchange',route);route();
+let ow=innerWidth,oh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==ow||(innerWidth>760&&innerHeight!==oh)){ow=innerWidth;oh=innerHeight;draw()}});document.fonts?.ready.then(draw);
+}
+</script></body></html>

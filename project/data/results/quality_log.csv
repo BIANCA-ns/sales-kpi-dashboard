@@ -1,0 +1,8 @@
+check_id,issue,rows_affected,treatment
+1,Repeated sale lines,159,Kept only the latest export of each sale_id
+2,Status spelled inconsistently,420,Trimmed and standardized
+3,Dates in MM/DD/YYYY,3265,Parsed to ISO dates
+4,Product code not in the master,12,"Counted in revenue under ""Unknown product"""
+5,Missing customer,9,"Counted in revenue, not counted as an active customer"
+6,Sale booked to a rep who had left,5,Kept in the rep's last region and flagged
+7,Missing amount,4,Quarantined: excluded until Sales Ops fills the amount
